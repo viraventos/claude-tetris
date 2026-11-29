@@ -28,3 +28,7 @@ Three files, all loaded directly by `index.html` (`game.js` is a plain `<script>
 - `collide(shape, ox, oy)` is the single collision check (walls, floor, board); rows with `ny < 0` are allowed above the board.
 - Rendering redraws everything each frame in `draw()` (grid, board, ghost at 0.2 alpha via `ghostY()`, current piece). `drawBlock` is shared between the main and "next" canvases.
 - HUD is updated imperatively via `updateHUD()`; call it after any state change affecting score/lines/level.
+
+## Issue triage
+
+`.github/workflows/claude-issue-triage.yml` runs on every issue opened/edited (title or body): Claude reads the code, writes `.triage/labels.txt` + `.triage/diagnosis.md`, and `.github/scripts/issue-triage.sh apply` adds the labels (type, `area:*`, `priority:*`) and inserts the diagnosis into the issue body between `<!-- claude-triage:start -->` / `<!-- claude-triage:end -->` (replaced on each run). When implementing an issue, treat that diagnosis section as the starting spec.
